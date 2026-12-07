@@ -250,7 +250,7 @@ const sbpBankBlock = (piNo) =>
     '<table>' + DEO_BANK.accounts.map((b) => '<tr><td><b>' + esc(b.bank) + '</b></td><td>Account name: ' + esc(DEO_BANK.beneficiary) + '</td><td>A/c No: <b>' + esc(b.account) + '</b></td><td>IFSC: <b>' + esc(b.ifsc) + '</b></td></tr>').join('') + '</table>' +
     '<div class="muted" style="margin-top:8px">GST No. of DEO: <b>' + esc(DEO_BANK.gstin) + '</b> · Quote <b>' + esc(piNo) + '</b> in the remittance narration. Cheque / DD in favour of “' + esc(DEO_BANK.beneficiary) + '”, payable at New Delhi. Online: credit card, debit card or UPI through the exhibitor portal. Bank / gateway charges, if any, are borne by the exhibitor.</div></div>';
 function sbpDocHead(who, title, right) {
-  return '<div class="top"><div><div class="logo">evenuefy</div><div class="muted">' + esc(who.eventName) + ' · ' + esc(who.eventDates) + '<br>Organiser: Defence Exhibition Organisation (DEO), Department of Defence Production, Ministry of Defence</div></div>' +
+  return '<div class="top"><div><div class="logo">Aero India</div><div class="muted">' + esc(who.eventName) + ' · ' + esc(who.eventDates) + '<br>Organiser: Defence Exhibition Organisation (DEO), Department of Defence Production, Ministry of Defence</div></div>' +
     '<div><h1>' + title + '</h1><div class="muted right">' + right + '</div></div></div>';
 }
 

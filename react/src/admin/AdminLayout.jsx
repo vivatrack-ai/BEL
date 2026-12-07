@@ -18,7 +18,7 @@ export default function AdminLayout() {
     <div className="shell">
       <aside className="sidebar">
         <div className="logo">
-          e<span>venuefy</span>{' '}
+          Aero <span>India</span>{' '}
           <span style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--muted)', letterSpacing: '0.1em' }}>ADMIN</span>
         </div>
 

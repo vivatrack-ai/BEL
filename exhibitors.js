@@ -9,7 +9,7 @@
 'use strict';
 
 const SB_EXHIBITORS = [
-  { id: 'hal', company: 'Hindustan Aeronautics Limited (HAL)', regNo: 'EXHC00001', country: 'India', origin: 'national',
+  { id: 'hal', company: 'ABC Company', regNo: 'EXHC00001', country: 'India', origin: 'national',
     email: 'dhirens@evenuefy.com', lsKey: 'evenuefy_coex_module_v1', seedStalls: true, label: 'Domestic · Indian participant · billed in INR' },
   { id: 'saab', company: 'Saab AB', regNo: 'EXHC00002', country: 'Sweden', origin: 'international',
     email: 'aeroindia@saab-demo.se', lsKey: 'evenuefy_coex_module_v1_saab', seedStalls: false, label: 'International · foreign participant · billed in USD' },
@@ -49,7 +49,7 @@ const sbCoexKey = (mainId, coexId) => 'evenuefy_coexws_' + mainId + '_' + coexId
 const sbCoexEligible = (c) => !!c && c.status === 'active' && (c.type === 'separate' || c.type === 'aggregator');
 const SB_COEX_GUEST = { id: 'coex-guest', company: 'Co-Exhibitor', regNo: '', country: 'India', origin: 'national', email: '',
   lsKey: null, seedStalls: false, coex: true, parent: null };
-/* session value "mainId:coexId" (sessions started before multi-exhibitor logins hold only HAL's coexId) */
+/* session value "mainId:coexId" (sessions started before multi-exhibitor logins hold only ABC Company's coexId) */
 function sbCoexSession() {
   let v = null;
   try { v = sessionStorage.getItem(SB_COEX_SESSION_KEY); } catch (e) { return null; }

@@ -10,12 +10,12 @@
 const EXH = sbCurrentExhibitor();
 const EVENT = {
   name: 'Aero India 2027',
-  dates: '10th to 15th Feb 2027',
+  dates: '8th to 12th Feb 2027',
   exhibitor: EXH.company,
   exhibitorCountry: EXH.country, // from the company's registration — drives INR vs USD pricing
   exhibitorEmail: EXH.email,
   exhibitorRegNo: EXH.regNo,
-  eventDays: ['11 Feb 2027', '12 Feb 2027', '13 Feb 2027'],
+  eventDays: ['08 Feb 2027', '09 Feb 2027', '10 Feb 2027', '11 Feb 2027', '12 Feb 2027'],
   coexRegFee: 40000, // Rs. incl. GST — Separate co-exhibitor registration
 };
 
@@ -97,12 +97,31 @@ function load() {
       sbCeremonySync(parsed);
       // Migration: vehicle passes per T&C 9(r)
       vehMigrate(parsed);
-      return parsed;
+      return exhRenameMigrate(parsed);
     }
   } catch (e) { /* storage unavailable — run in-memory */ }
   return freshSeed();
 }
-/* HAL carries its pre-allotted stalls; any other login starts without stalls */
+/* Migration: the demo exhibitor was renamed (HAL → ABC Company) and the event moved to
+   8th–12th Feb 2027 — rewrite the seeded names and dates held in saved state, once */
+function exhRenameMigrate(state) {
+  if (state.exhRenamedAbc) return state;
+  const DAY = { '11': '09', '12': '10', '13': '11' };
+  const raw = JSON.stringify(state)
+    .replace(/Hindustan Aeronautics Limited \(HAL\)/g, 'ABC Company')
+    .replace(/ABC Company is an Indian public-sector aerospace/g, 'ABC Company is an Indian aerospace')
+    .replace(/\bHAL designs,/g, 'ABC Company designs,')
+    .replace(/HAL-(PAN|GST-Certificate|Brochure-2027)\.pdf/g, 'ABC-Company-$1.pdf')
+    .replace(/HAL (Corporate Film 2027|Product Brochure)/g, 'ABC Company $1')
+    .replace(/watch\?v=hal2027/g, 'watch?v=abc2027')
+    .replace(/(www.|@)hal-india.co.in/g, '$1abc-company.in')
+    .replace(/10th to 15th Feb 2027/g, '8th to 12th Feb 2027')
+    .replace(/\b(1[1-3]) Feb 2027\b/g, (m, d) => DAY[d] + ' Feb 2027');
+  const out = JSON.parse(raw);
+  out.exhRenamedAbc = true;
+  return out;
+}
+/* ABC Company carries its pre-allotted stalls; any other login starts without stalls */
 function freshSeed() {
   const seed = JSON.parse(JSON.stringify(SEED));
   if (!EXH.seedStalls) { seed.stalls = []; sbZeroQuota(seed); }
@@ -301,7 +320,17 @@ function render() {
   });
 
   if (typeof sbTick === 'function') sbTick(); // space-booking validity clock (expiry + reminders)
-  $('view').innerHTML = view(arg);
+  try { $('view').innerHTML = view(arg); }
+  catch (err) {
+    // a view that throws (usually saved demo data from an older build) must not leave the previous page on screen
+    console.error('Page #/' + route + ' failed to render', err);
+    $('view').innerHTML = '<div class="card" style="max-width:640px;margin:40px auto;padding:30px;text-align:center">' +
+      '<span class="material-symbols-outlined" style="font-size:56px;color:var(--red)">error</span>' +
+      '<h1 class="page-title" style="margin-top:8px">This page could not be opened</h1>' +
+      '<p class="page-sub">The demo data saved in this browser does not match the current build (' + esc(err && err.message ? err.message : String(err)) + '). Reset the demo data to continue.</p>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><a class="btn btn-outline" href="#/dashboard">Go to Dashboard</a>' +
+      (typeof resetDemo === 'function' ? '<button class="btn btn-primary" onclick="resetDemo()">Reset demo data</button>' : '') + '</div></div>';
+  }
   updateCartBadge();
   if (typeof updateNotifBadge === 'function') updateNotifBadge();
   window.scrollTo(0, 0);
@@ -470,7 +499,7 @@ function viewCoexAdd(isFirst) {
       '<div id="subsidiaryFields">' +
         '<div class="form-grid">' +
           '<div class="field"><label>Subsidiary Company Name <span class="req">*</span></label>' +
-            '<input type="text" id="subCompany" placeholder="e.g. HAL Rotary Division"><div class="error"></div></div>' +
+            '<input type="text" id="subCompany" placeholder="e.g. ABC Company Rotary Division"><div class="error"></div></div>' +
           '<div class="field"><label>Subsidiary Company Email <span class="req">*</span></label>' +
             '<input type="email" id="subEmail" placeholder="name@company.com"><div class="error"></div></div>' +
         '</div>' +
@@ -2777,7 +2806,7 @@ function downloadOrderInvoice(orderNo) {
     '.foot{margin-top:36px;font-size:11px;color:#6B7686;border-top:1px solid #E6EAF2;padding-top:12px}' +
     '.noprint{margin-top:24px}@media print{.noprint{display:none}}' +
     '</style></head><body>' +
-    '<div class="top"><div><div class="logo">evenuefy</div><div class="muted">' + esc(EVENT.name) + ' · ' + esc(EVENT.dates) + '</div></div>' +
+    '<div class="top"><div><div class="logo">Aero India</div><div class="muted">' + esc(EVENT.name) + ' · ' + esc(EVENT.dates) + '</div></div>' +
     '<div><h1>TAX INVOICE</h1><div class="muted right">Invoice No: <b>' + esc(invNo) + '</b><br>Date: ' + esc(o.paidAt || '') + '</div></div></div>' +
     '<div class="grid"><div><div class="muted">BILLED TO</div><b>' + esc(EVENT.exhibitor) + '</b><br>' + esc(EVENT.exhibitorCountry) + '</div>' +
     '<div class="right"><div class="muted">ORDER</div><b>' + esc(o.orderNo) + '</b><br><span class="stamp">PAID</span></div></div>' +
@@ -3034,7 +3063,7 @@ const IMPORTANT_DOCS = [
   { name: 'Terms & Condition', sub: 'Participation terms for Aero India 2027' },
   { name: 'Exhibitor Manual', sub: 'Stall guidelines, timelines & venue rules' },
   { name: 'AERO INDIA — Flying Display Manual', sub: 'Flying display procedures & safety' },
-  { name: 'Event Agenda & Programme', sub: 'Day-wise schedule, 10–15 Feb 2027' },
+  { name: 'Event Agenda & Programme', sub: 'Day-wise schedule, 8–12 Feb 2027' },
   { name: 'Exhibitor Guidelines Circular', sub: 'Latest circular from the organiser' },
 ];
 

@@ -82,7 +82,7 @@ export default function CoExhibitorAdd({ isFirst }) {
             <div>
               <div className="form-grid">
                 <Field label="Subsidiary Company Name" required error={errs.subCompany}>
-                  <input type="text" value={f.subCompany} onChange={set('subCompany')} placeholder="e.g. HAL Rotary Division" />
+                  <input type="text" value={f.subCompany} onChange={set('subCompany')} placeholder="e.g. ABC Company Rotary Division" />
                 </Field>
                 <Field label="Subsidiary Company Email" required error={errs.subEmail}>
                   <input type="email" value={f.subEmail} onChange={set('subEmail')} placeholder="name@company.com" />

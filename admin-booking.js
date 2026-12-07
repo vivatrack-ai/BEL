@@ -1,7 +1,7 @@
 /* ============================================================
    Evenuefy Admin — Space Applications, Booking Dashboard &
    Transaction Dashboard (AERO-245 / 3.8 / 3.9)
-   Data = live applications of the exhibitor portal (HAL) + the
+   Data = live applications of the exhibitor portal (ABC Company) + the
    shared demo book of other exhibitors (space-inventory.js). One
    application = one stall = one proforma invoice = one 100% payment
    (online gateway or offline NEFT / RTGS / Cheque / Wire). On 100%
@@ -31,7 +31,7 @@ const SBD_STATUS = {
 };
 const SBD_HOLDING = SB_HOLDING;
 const SBD_ADMIN = 'DEO Admin';
-const SBD_EVENT = { eventName: 'Aero India 2027', eventDates: '10th to 15th Feb 2027' };
+const SBD_EVENT = { eventName: 'Aero India 2027', eventDates: '8th to 12th Feb 2027' };
 const SBD_METHODS = ['Card', 'Net Banking', 'UPI', 'International Card', 'NEFT', 'RTGS', 'Cheque / DD', 'SWIFT (Wire Transfer)'];
 const SBD_OFFLINE = ['NEFT', 'RTGS', 'Cheque / DD', 'SWIFT (Wire Transfer)'];
 const sbdMode = (m) => (SBD_OFFLINE.includes(m) ? 'offline' : 'online');
@@ -642,7 +642,7 @@ function viewSpaceApplications() {
         sel('status', Object.keys(SBA_STATUS).map((k) => [k, SBA_STATUS[k][2]]), 'All Stages') +
         sel('hall', SBD_ZONES.map((h) => [h, sbdZoneLabel(h)]), 'All Halls') +
         sel('type', [['space', 'Pre-defined Space'], ['chalet', 'Chalet'], ['startup', 'Startup Pod']], 'All Types') +
-        sel('source', [['national', 'National (INR)'], ['international', 'International (USD)'], ['admin', 'Reserved by DEO'], ['live', 'Exhibitor portal (HAL)']], 'All Exhibitors') +
+        sel('source', [['national', 'National (INR)'], ['international', 'International (USD)'], ['admin', 'Reserved by DEO'], ['live', 'Exhibitor portal (ABC Company)']], 'All Exhibitors') +
         dateSel +
         ((SBA.q || SBA.type || SBA.status || SBA.hall || SBA.source || SBA.dateMode)
           ? '<button class="sba-icon" title="Clear filters" onclick="sbaClear()"><span class="material-symbols-outlined">filter_alt_off</span></button>' : '') +

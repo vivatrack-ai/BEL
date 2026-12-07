@@ -111,7 +111,7 @@ export function Invitee() {
       <div className="note green">
         <b className="title">Auto-allocated on space booking</b>
         On confirmation of your space booking, Exhibitor Invitee category passes were automatically allocated to you.
-        Badge registrations are <b>date-wise</b> — each invitee selects entry date(s): 11th, 12th &amp; 13th Feb 2027.
+        Badge registrations are <b>date-wise</b> — each invitee selects entry date(s): 8th to 12th Feb 2027.
       </div>
       <div className="card">
         <div className="card-head-row"><h2 className="card-title">Listing View</h2></div>

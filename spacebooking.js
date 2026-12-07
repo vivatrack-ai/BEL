@@ -25,6 +25,10 @@ const SB_CLEAR_SEQ = 7;
   if (!S.spaceBooking.reservations) { S.spaceBooking.reservations = []; delete S.spaceBooking.applications; }
   if (!S.seq.pi) S.seq.pi = 0;
   if (!S.emailLog) S.emailLog = [];
+  /* records an older build or an interrupted save left incomplete would crash every space-booking page — drop them */
+  const SB_KNOWN = ['reserved', 'payment_under_verification', 'confirmed', 'expired', 'released'];
+  S.spaceBooking.reservations = S.spaceBooking.reservations.filter((r) => r && Array.isArray(r.stalls) && r.stalls[0] && r.pricing && SB_KNOWN.includes(r.status));
+  S.spaceBooking.reservations.forEach((r) => { if (!r.createdAt) r.createdAt = r.createdAtIso ? new Date(r.createdAtIso).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : nowStr(); });
   if (S.spaceBooking.clearSeq !== SB_CLEAR_SEQ) {
     sbClearApplications(true);
     S.spaceBooking.clearSeq = SB_CLEAR_SEQ;
@@ -38,7 +42,7 @@ function sbClearApplications(silent) {
   if (!silent && !confirm('Clear ALL stall applications? Cart items, their orders and allotted stalls from these applications will be removed. Seeded stalls stay.')) return;
   const list = S.spaceBooking.reservations || [];
   const ids = list.map((r) => r.id);
-  const derived = list.flatMap((r) => r.stalls.map((s) => 'st_' + s.name));
+  const derived = list.flatMap((r) => (r.stalls || []).map((s) => 'st_' + s.name));
   S.spaceBooking.reservations = [];
   S.cart = S.cart.filter((c) => c.type !== 'space');
   S.orders = (S.orders || []).filter((o) => !(o.type === 'space' && ids.includes(o.refId)));
@@ -939,7 +943,7 @@ function viewMySpaces() {
       '<td style="white-space:nowrap">' + sbValidity(r) + '</td>' +
       '<td>' + sbStatusPill(r.status) + '</td>' +
       '<td onclick="event.stopPropagation()" style="white-space:nowrap">' + sbActions(r, false) + '</td></tr>').join('') ||
-    '<tr><td colspan="6" style="color:var(--muted);padding:26px;text-align:center">' + (all.length ? 'No applications with this status.' : 'No applications yet — select stalls from Book Space; each stall becomes its own application held in your cart for ' + sbpHoldDays() + ' days.') + '</td></tr>';
+    '<tr><td colspan="6" style="color:var(--muted);padding:26px;text-align:center">' + (all.length ? 'No applications with this status.' : 'No applications yet — select stalls from Book Space.') + '</td></tr>';
 
   const table = '<div class="card sba-card" style="padding:0">' +
     '<div class="card-head-row" style="padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px"><div class="filter-chips" style="margin:0">' + chips + '</div>' +
@@ -947,28 +951,26 @@ function viewMySpaces() {
     '<div class="tablewrap"><table class="grid sb-table"><tr><th>Application</th><th>Stall</th><th>Net Payable</th><th>' + sbpHoldDays() + '-day Validity</th><th>Status</th><th>Action</th></tr>' + rows + '</table></div>' +
     '</div>';
 
-  /* summary tiles */
   const outstanding = all.filter((r) => r.status === 'reserved').reduce((x, r) => x + r.amount, 0) + all.filter((r) => r.adjustment && r.adjustment.status === 'due').reduce((x, r) => x + r.adjustment.amount, 0);
   const underVerif = all.filter((r) => r.status === 'payment_under_verification').reduce((x, r) => x + r.amount, 0);
   const paid = all.filter((r) => r.status === 'confirmed').reduce((x, r) => x + r.amount, 0);
   const soonest = all.filter((r) => r.status === 'reserved').sort((a, b) => new Date(a.holdUntil) - new Date(b.holdUntil))[0];
-  const allottedSqm = S.stalls.reduce((a, s) => a + Number(s.area || 0) + Number(s.mezzSqm || 0), 0);
-  const tiles = (all.length || S.stalls.length) ? '<div class="tiles" style="margin-bottom:14px">' +
+  /* summary tiles — shown once there is at least one application (no allotted-stall counts) */
+  const tiles = all.length ? '<div class="tiles" style="margin-bottom:14px">' +
       '<div class="tile' + (outstanding ? '' : ' accent') + '"><div class="t-label">Outstanding · In Cart</div><div class="t-value" style="color:' + (outstanding ? 'var(--red)' : 'var(--green)') + '">' + sbMoney(outstanding, cur) + '</div>' +
         '<div class="t-sub">' + (soonest ? count('reserved') + ' application(s) · earliest expiry ' + sbpDate(soonest.holdUntil) : 'nothing due') + '</div>' +
         (outstanding ? '<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="openCart()"><span class="material-symbols-outlined" style="font-size:16px">shopping_cart</span>Open Cart</button>' : '') + '</div>' +
       '<div class="tile blue"><div class="t-label">Under Verification</div><div class="t-value">' + count('payment_under_verification') + '</div><div class="t-sub">' + (underVerif ? sbMoney(underVerif, cur) + ' · clock paused until DEO verifies' : 'no offline proofs pending') + '</div></div>' +
-      '<div class="tile accent"><div class="t-label">Allotted Stalls</div><div class="t-value">' + S.stalls.length + '</div><div class="t-sub">' + allottedSqm + ' sq.m incl. mezzanine · ' + sbMoney(paid, cur) + ' paid</div></div>' +
+      '<div class="tile accent"><div class="t-label">Paid</div><div class="t-value">' + sbMoney(paid, cur) + '</div><div class="t-sub">' + count('confirmed') + ' application(s) confirmed · tax invoice issued</div></div>' +
       '<div class="tile"><div class="t-label">Expired / Released</div><div class="t-value">' + (count('expired') + count('released')) + '</div><div class="t-sub">stalls returned to inventory</div></div>' +
     '</div>' : '';
   const how = '<div class="card" style="margin-top:16px"><h2 class="card-title">How it works</h2><ol class="sb-how">' +
-      '<li><b>Select</b> a stall on the hall layout (green = available, pink = blocked in a cart, red = allotted). Choose Shell / Raw and, on stalls above ' + sbpConfig().mezz.minSqm + ' sq.m, an optional mezzanine area. Indian startups can instead take one concessional pod in the Startup Zone (DPIIT / Udyam certificate required).</li>' +
-      '<li><b>Hold</b> — each stall becomes its own application, reserved for ' + sbpHoldDays() + ' days from cart creation; the proforma invoice is e-mailed and downloadable.</li>' +
-      '<li><b>Pay 100%</b> online from the application page, or offline (NEFT / RTGS / Cheque / Wire) and upload the proof — the clock pauses until DEO verifies.</li>' +
-      '<li><b>Allotted automatically</b> on receipt — the stall is mapped to your company on the layout, a tax invoice is issued and badge / vehicle quota released. No changes after allotment.</li></ol></div>';
+      '<li><b>Select</b> stalls on the hall layout &amp; put it in the cart.</li>' +
+      '<li><b>Hold</b> — the stalls are reserved for ' + sbpHoldDays() + ' days &amp; download the proforma invoice.</li>' +
+      '<li><b>Pay 100%</b> online from the application page, or offline (NEFT / RTGS / Cheque / SWIFT) and upload the proof — the clock pauses until DEO verifies.</li>' +
+      '<li><b>Confirmed</b> — on receipt of payment the stall is confirmed and a tax invoice issued.</li></ol></div>';
 
   return '<h1 class="page-title">My Spaces</h1>' +
-    '<p class="page-sub">Your stall applications, ' + sbpHoldDays() + '-day validity and payment status — one application, one proforma invoice and one 100% payment per stall; allotment is automatic on payment.</p>' +
     hero + tiles + table + how +
     '<div class="footer-tools"><button onclick="sbClearApplications()">Clear all applications</button><button onclick="resetDemo()">Reset demo data</button></div>';
 }

@@ -16,13 +16,13 @@
       meetings: [
         {
           id: 'mtg_seed1', partId: 'pt_garuda', name: 'Cmdr. Arjun Nair (Retd.)', company: 'Garuda Aerospace Services',
-          date: '11 Feb 2027', slot: '11:30 AM', venue: 'My Booth (Hall A · A8.5)',
+          date: '09 Feb 2027', slot: '11:30 AM', venue: 'My Booth (Hall A · A8.5)',
           note: 'Interested in MRO partnership for naval helicopters.',
           direction: 'incoming', status: 'pending', createdAt: '21 Sept 2026, 05:20 pm',
         },
         {
           id: 'mtg_seed2', partId: 'pt_meridian', name: 'Sofia Andersson', company: 'Meridian Defence Logistics (Sweden)',
-          date: '12 Feb 2027', slot: '02:30 PM', venue: 'B2B Meeting Table',
+          date: '10 Feb 2027', slot: '02:30 PM', venue: 'B2B Meeting Table',
           note: 'Exploring spares supply-chain collaboration in South Asia.',
           direction: 'incoming', status: 'pending', createdAt: '22 Sept 2026, 09:05 am',
         },
@@ -36,10 +36,10 @@
   if (!S.b2b.team) {
     S.b2b.team = [
       { id: 'tm_main', name: 'Dhiren Shah', desig: 'Nodal Officer (Main Login)', email: 'dhirens@evenuefy.com' },
-      { id: 'tm_nikhil', name: 'Nikhil Sharma', desig: 'GM — Exhibitions', email: 'nikhil.sharma@hal-india.co.in' },
-      { id: 'tm_priya', name: 'Priya Menon', desig: 'Marketing Head', email: 'priya.menon@hal-india.co.in' },
-      { id: 'tm_rakesh', name: 'Rakesh Verma', desig: 'MRO Business Lead', email: 'rakesh.verma@hal-india.co.in' },
-      { id: 'tm_asha', name: 'Asha Iyer', desig: 'Design & Avionics SPOC', email: 'asha.iyer@hal-india.co.in' },
+      { id: 'tm_nikhil', name: 'Nikhil Sharma', desig: 'GM — Exhibitions', email: 'nikhil.sharma@abc-company.in' },
+      { id: 'tm_priya', name: 'Priya Menon', desig: 'Marketing Head', email: 'priya.menon@abc-company.in' },
+      { id: 'tm_rakesh', name: 'Rakesh Verma', desig: 'MRO Business Lead', email: 'rakesh.verma@abc-company.in' },
+      { id: 'tm_asha', name: 'Asha Iyer', desig: 'Design & Avionics SPOC', email: 'asha.iyer@abc-company.in' },
     ];
     // existing seeded incoming requests were addressed to specific members
     const assign = { mtg_seed1: 'tm_rakesh', mtg_seed2: 'tm_priya' };
@@ -50,7 +50,7 @@
     if (!S.b2b.meetings.some((m) => m.id === 'mtg_seed3')) {
       S.b2b.meetings.push({
         id: 'mtg_seed3', partId: 'pt_helios', name: 'Daniel Moreau', company: 'Helios Avionique (France)',
-        date: '13 Feb 2027', slot: '10:00 AM', venue: 'Their Booth / Delegation Lounge',
+        date: '09 Feb 2027', slot: '10:00 AM', venue: 'Their Booth / Delegation Lounge',
         note: 'Avionics co-development discussion with your design team.',
         direction: 'incoming', status: 'pending', createdAt: '23 Sept 2026, 11:40 am', memberId: 'tm_asha',
       });
@@ -64,23 +64,23 @@
         date: date, slot: slot, venue: venue, title: title, note: note, direction: direction, status: status,
         createdAt: '2' + (n % 3) + ' Sept 2026, 1' + (n % 9) + ':15 am' }, extra || {});
     S.b2b.meetings.push(
-      mk(4, 'pt_skyhawk', 'Maj. Gen. R. K. Bisht (Retd.)', 'SkyHawk Defence Consultants', 'tm_nikhil', '11 Feb 2027', '10:00 AM', 'My Booth (Hall A · A8.5)',
+      mk(4, 'pt_skyhawk', 'Maj. Gen. R. K. Bisht (Retd.)', 'SkyHawk Defence Consultants', 'tm_nikhil', '09 Feb 2027', '10:00 AM', 'My Booth (Hall A · A8.5)',
         'LCA export advisory', 'Discuss LCA Tejas export positioning for friendly nations.', 'incoming', 'confirmed'),
-      mk(5, 'pt_gulfwing', 'Omar Al-Farsi', 'GulfWing Aviation', 'tm_rakesh', '12 Feb 2027', '11:30 AM', 'B2B Meeting Table',
+      mk(5, 'pt_gulfwing', 'Omar Al-Farsi', 'GulfWing Aviation', 'tm_rakesh', '10 Feb 2027', '11:30 AM', 'B2B Meeting Table',
         'Helicopter MRO partnership', 'Utility helicopter MRO support in the Gulf region.', 'outgoing', 'confirmed'),
-      mk(6, 'pt_volga', 'Elena Petrova', 'Volga Dynamics', 'tm_main', '12 Feb 2027', '04:00 PM', 'Their Booth / Delegation Lounge',
+      mk(6, 'pt_volga', 'Elena Petrova', 'Volga Dynamics', 'tm_main', '10 Feb 2027', '04:00 PM', 'Their Booth / Delegation Lounge',
         'Missile integration talk', 'Explore integration on the Su-30 platform.', 'incoming', 'declined'),
-      mk(7, 'pt_atlas', 'Hannah Cole', 'Atlas AeroWorks', 'tm_nikhil', '13 Feb 2027', '01:00 PM', 'My Booth (Hall A · A8.5)',
+      mk(7, 'pt_atlas', 'Hannah Cole', 'Atlas AeroWorks', 'tm_nikhil', '11 Feb 2027', '01:00 PM', 'My Booth (Hall A · A8.5)',
         'HTT-40 trainer collaboration', 'Basic trainer overhaul & documentation support.', 'outgoing', 'pending', { rescheduled: true }),
       mk(8, 'pt_chennaiprop', 'Ananya Krishnan', 'Chennai Propulsion Works', 'tm_rakesh', '11 Feb 2027', '02:30 PM', 'B2B Meeting Table',
         'Engine component sourcing', 'Turboprop engine parts supply chain.', 'incoming', 'pending'),
-      mk(9, 'pt_sarang', 'Dr. Nivedita Rao', 'Sarang Defence Research', 'tm_asha', '13 Feb 2027', '11:30 AM', 'My Booth (Hall A · A8.5)',
+      mk(9, 'pt_sarang', 'Dr. Nivedita Rao', 'Sarang Defence Research', 'tm_asha', '09 Feb 2027', '11:30 AM', 'My Booth (Hall A · A8.5)',
         'AI decision support demo', 'Show AI decision-support tools for mission planning.', 'incoming', 'completed'),
-      mk(10, 'pt_pacaero', 'Chen Wei', 'Pacific AeroStructures', 'tm_priya', '12 Feb 2027', '10:00 AM', 'Their Booth / Delegation Lounge',
+      mk(10, 'pt_pacaero', 'Chen Wei', 'Pacific AeroStructures', 'tm_priya', '10 Feb 2027', '10:00 AM', 'Their Booth / Delegation Lounge',
         'Composite aerostructures', 'Composite airframe sub-assemblies for LUH.', 'outgoing', 'pending'),
       mk(11, 'pt_nordic', 'Erik Johansson', 'Nordic Radar Solutions', 'tm_asha', '11 Feb 2027', '04:00 PM', 'B2B Meeting Table',
         'AESA radar cooperation', 'Ground surveillance AESA co-development.', 'incoming', 'confirmed'),
-      mk(12, 'pt_falcon', 'Fatima Al-Zahra', 'Qatar Falcon Aviation', 'tm_main', '13 Feb 2027', '02:30 PM', 'My Booth (Hall A · A8.5)',
+      mk(12, 'pt_falcon', 'Fatima Al-Zahra', 'Qatar Falcon Aviation', 'tm_main', '11 Feb 2027', '02:30 PM', 'My Booth (Hall A · A8.5)',
         'VIP helicopter fleet', 'VIP helicopter fleet support & spares.', 'incoming', 'pending')
     );
   }
@@ -687,7 +687,7 @@ function addTeamMember() {
   if (!name) { toast('Enter the member name.', 'error'); return; }
   S.b2b.team.push({
     id: 'tm_' + Date.now(), name: name, desig: $('tmDesig').value.trim() || 'Team Member',
-    email: name.toLowerCase().replace(/[^a-z]+/g, '.') + '@hal-india.co.in',
+    email: name.toLowerCase().replace(/[^a-z]+/g, '.') + '@abc-company.in',
   });
   save(); openTeamModal(); render();
   toast(name + ' added to your team.', 'success');
@@ -855,7 +855,7 @@ function b2bMeetingsBody() {
     const p = PARTICIPANTS.find((x) => x.id === m.partId);
     const t = teamById(m.memberId) || {};
     const visitor = mtgPersonCell(m.name, m.company, p ? p.desig : '');
-    const member = mtgPersonCell(memberName(m), 'HAL', t.desig || '');
+    const member = mtgPersonCell(memberName(m), EVENT.exhibitor, t.desig || '');
     return '<tr>' +
       '<td style="min-width:170px">' + (inc ? visitor : member) + '</td>' +
       '<td style="min-width:170px">' + (inc ? member : visitor) + '</td>' +

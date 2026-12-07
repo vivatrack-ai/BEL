@@ -14,9 +14,9 @@
       tagline: 'Aerospace & defence manufacturing — fighter aircraft, helicopters, engines & avionics.',
       company: {
         businessType: 'Aerospace & Defence Manufacturing',
-        email: 'exhibitions@hal-india.co.in',
+        email: 'exhibitions@abc-company.in',
         phone: '+91 80 2232 0001',
-        website: 'www.hal-india.co.in',
+        website: 'www.abc-company.in',
       },
       compliance: { msme: 'No', udyam: '', selfCert: 'No', pan: 'AAACH3178Q', gst: '29AAACH3178Q1ZG' },
       regAddress: {
@@ -24,8 +24,8 @@
         city: 'Bengaluru', state: 'Karnataka', postal: '560001', country: 'India',
       },
       contacts: {
-        director: { fullName: 'D K Sunil', email: 'cmd@hal-india.co.in', phone: '+91 80 2232 0114', designation: 'Chairman & Managing Director' },
-        primary: { first: 'Nikhil', last: 'Sharma', designation: 'GM — Exhibitions', email: 'nikhil.sharma@hal-india.co.in', phone: '+91 98450 11223', alt: '' },
+        director: { fullName: 'D K Sunil', email: 'cmd@abc-company.in', phone: '+91 80 2232 0114', designation: 'Chairman & Managing Director' },
+        primary: { first: 'Nikhil', last: 'Sharma', designation: 'GM — Exhibitions', email: 'nikhil.sharma@abc-company.in', phone: '+91 98450 11223', alt: '' },
         show: { first: '', last: '', designation: '', email: '', phone: '', alt: '' },
         account: { first: '', last: '', designation: '', email: '', phone: '', alt: '' },
       },
@@ -35,8 +35,8 @@
       },
       bank: { acNo: '', bankName: '', branch: '', ifsc: '', beneficiary: '', address: '', chequeFile: '', chequeAt: '' },
       documents: [
-        { id: 'doc_pan', name: 'PAN Card', file: 'HAL-PAN.pdf', at: '18 Sept 2026' },
-        { id: 'doc_gst', name: 'GST Certificate', file: 'HAL-GST-Certificate.pdf', at: '18 Sept 2026' },
+        { id: 'doc_pan', name: 'PAN Card', file: 'ABC-Company-PAN.pdf', at: '18 Sept 2026' },
+        { id: 'doc_gst', name: 'GST Certificate', file: 'ABC-Company-GST-Certificate.pdf', at: '18 Sept 2026' },
         { id: 'doc_cheque', name: 'Cancelled Cheque', file: '', at: '' },
         { id: 'doc_reg', name: 'Company Registration Certificate', file: '', at: '' },
         { id: 'doc_msme', name: 'MSME / Udyam Certificate (if applicable)', file: '', at: '' },
@@ -46,7 +46,7 @@
         secondary: ['Avionics', 'MRO Services'],
         types: ['Manufacturer'],
         targets: ['Global', 'South Asia'],
-        overview: 'Hindustan Aeronautics Limited (HAL) is an Indian public-sector aerospace and defence company headquartered in Bengaluru. HAL designs, manufactures and services fighter aircraft, helicopters, aero-engines and avionics for the Indian armed forces and export customers.',
+        overview: 'ABC Company is an Indian aerospace and defence company headquartered in Bengaluru. ABC Company designs, manufactures and services fighter aircraft, helicopters, aero-engines and avionics for the Indian armed forces and export customers.',
         capabilities: ['Fighter Aircraft', 'Helicopters', 'Aero Engines'],
         products: [
           { id: 'prod_1', name: 'LCA Tejas Mk1A', category: 'Fighter Aircraft', desc: '4.5-generation multirole light fighter with AESA radar and advanced EW suite.', areas: ['Defence'], images: [], brochure: '' },
@@ -83,8 +83,8 @@
   // Migration: booth brand material (videos & documents per booth)
   if (!S.booth) {
     S.booth = {
-      videos: [{ id: 'vid_1', booth: 'Hall A · A8.5', title: 'HAL Corporate Film 2027', kind: 'link', url: 'https://youtube.com/watch?v=hal2027', file: '', createdAt: '20 Sept 2026, 11:00 am' }],
-      documents: [{ id: 'bdoc_1', booth: 'Hall A · A8.5', title: 'HAL Product Brochure', file: 'HAL-Brochure-2027.pdf', createdAt: '20 Sept 2026, 11:05 am' }],
+      videos: [{ id: 'vid_1', booth: 'Hall A · A8.5', title: 'ABC Company Corporate Film 2027', kind: 'link', url: 'https://youtube.com/watch?v=abc2027', file: '', createdAt: '20 Sept 2026, 11:00 am' }],
+      documents: [{ id: 'bdoc_1', booth: 'Hall A · A8.5', title: 'ABC Company Product Brochure', file: 'ABC-Company-Brochure-2027.pdf', createdAt: '20 Sept 2026, 11:05 am' }],
     };
     save();
   }

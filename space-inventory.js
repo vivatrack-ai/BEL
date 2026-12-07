@@ -3,7 +3,7 @@
    One source of truth for: the hall / chalet master, the demo book
    of other exhibitors' applications (deterministic), DEO's actions
    on them (stored overrides), and the occupancy map every layout
-   reads. Live applications of the logged-in exhibitor (HAL) are
+   reads. Live applications of the logged-in exhibitor (ABC Company) are
    overlaid by the caller, so a stall can never be in two carts.
 
    Layout colour code (DEO): Available = green · Blocked (in cart /
@@ -42,7 +42,7 @@ const sbZoneLabel = (id) => (id === 'CH' ? 'Chalet Line 1' : id === 'SZ' ? 'Star
 const sbStallMaster = (hall, name) => { const z = sbZone(hall); return z ? z.stalls.find((s) => s.name === name) : null; };
 const SB_SCHEME_LABEL = { shell: 'Shell', raw: 'Raw', outdoor: 'Outdoor', chalet1: 'Chalet · Single Storey', chalet2: 'Chalet · Double Storey', pod: 'Startup Pod' };
 const sbSchemeLabel = (sc) => SB_SCHEME_LABEL[sc] || sc;
-const SB_LIVE_COMPANY = SB_EXHIBITORS[0].company; // legacy name (HAL)
+const SB_LIVE_COMPANY = SB_EXHIBITORS[0].company; // legacy name (ABC Company)
 const SB_LIVE_REGNO = SB_EXHIBITORS[0].regNo;
 /* state of one exhibitor portal (null when that company has not logged in yet) */
 function sbPortalState(profile) { try { const raw = localStorage.getItem(profile.lsKey); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }

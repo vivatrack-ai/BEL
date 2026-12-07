@@ -97,7 +97,7 @@ function coexLogout() {
 /* ============================================================
    Workspace: one-time identity seeding + stall sync
    ============================================================ */
-/* module migrations seed demo data for HAL — replace it once with this company's own identity */
+/* module migrations seed demo data for ABC Company — replace it once with this company's own identity */
 function cxBlank(o) {
   Object.keys(o).forEach((k) => {
     const v = o[k];

@@ -114,7 +114,7 @@ function downloadInvoice(id) {
     '.foot{margin-top:36px;font-size:11px;color:#6B7686;border-top:1px solid #E6EAF2;padding-top:12px}' +
     '.noprint{margin-top:24px}@media print{.noprint{display:none}}' +
     '</style></head><body>' +
-    '<div class="top"><div><div class="logo">evenuefy</div><div class="muted">' + esc(EVENT.name) + ' · ' + esc(EVENT.dates) + '</div></div>' +
+    '<div class="top"><div><div class="logo">Aero India</div><div class="muted">' + esc(EVENT.name) + ' · ' + esc(EVENT.dates) + '</div></div>' +
     '<div><h1>TAX INVOICE</h1><div class="muted right">Invoice No: <b>' + esc(invNo) + '</b><br>Date: ' + esc(a.paidAt || '') + '</div></div></div>' +
     '<div class="grid"><div><div class="muted">BILLED TO</div><b>' + esc(EVENT.exhibitor) + '</b><br>' + esc(EVENT.exhibitorCountry) + '</div>' +
     '<div class="right"><div class="muted">APPLICATION</div><b>' + esc(a.appNo || '') + '</b><br><span class="stamp">PAID</span></div></div>' +

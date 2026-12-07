@@ -19,7 +19,7 @@ const COMMITTEES = {
 };
 const SESSION_KEY = 'evenuefy_committee_session';
 const EX_LS_KEY = 'evenuefy_coex_module_v1';
-const EX_COMPANY = 'Hindustan Aeronautics Limited (HAL)';
+const EX_COMPANY = 'ABC Company';
 
 /* ---------------- helpers ---------------- */
 const $ = (id) => document.getElementById(id);

@@ -2,10 +2,10 @@
 
 export const EVENT = {
   name: 'Aero India 2027',
-  dates: '10th to 15th Feb 2027',
-  exhibitor: 'Hindustan Aeronautics Limited (HAL)',
+  dates: '8th to 12th Feb 2027',
+  exhibitor: 'ABC Company',
   exhibitorCountry: 'India', // from the company's registration — drives INR vs USD pricing
-  eventDays: ['11 Feb 2027', '12 Feb 2027', '13 Feb 2027'],
+  eventDays: ['08 Feb 2027', '09 Feb 2027', '10 Feb 2027', '11 Feb 2027', '12 Feb 2027'],
   coexRegFee: 40000,
 };
 
@@ -47,7 +47,7 @@ export const ADM_SIZE_BUCKETS = [
   { id: '400to500', label: '400 Sqm to 500 Sqm', test: (n) => n != null && n > 400 && n <= 500 },
   { id: 'above500', label: 'Above 500 Sqm', test: (n) => n != null && n > 500 },
 ];
-export const EX_COMPANY = 'Hindustan Aeronautics Limited (HAL)';
+export const EX_COMPANY = 'ABC Company';
 
 /* ---------------- formatting ---------------- */
 export const money = (n) => '₹' + Number(n).toLocaleString('en-IN');

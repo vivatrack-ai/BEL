@@ -88,7 +88,7 @@ export default function ExhibitorLayout() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="logo">e<span>venuefy</span></div>
+        <div className="logo">Aero <span>India</span></div>
 
         <Item disabled icon="home">Dashboard</Item>
         <Item disabled icon="storefront">Manage Booth</Item>

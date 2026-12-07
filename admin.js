@@ -609,7 +609,7 @@ function viewExhibitorDetail(exId) {
    localStorage key) — in production this is the applications API.
    ============================================================ */
 const EX_LS_KEY = 'evenuefy_coex_module_v1';
-const EX_COMPANY = 'Hindustan Aeronautics Limited (HAL)';
+const EX_COMPANY = 'ABC Company';
 
 function loadExState() {
   try { const raw = localStorage.getItem(EX_LS_KEY); return raw ? JSON.parse(raw) : null; }
